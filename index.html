@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title></title>
+<title>Road to 1:45</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ea580c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46,15 +46,26 @@ textarea{min-height:170px;font-family:ui-monospace,Menlo,monospace;font-size:13p
 .hint{color:var(--mute);font-size:13px;margin:6px 0 10px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto}
 nav button{flex:1;background:none;border:0;font:inherit;color:var(--mute);padding:8px;cursor:pointer;font-weight:600}nav button.on{color:var(--acc)}
+.score{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.sh{display:flex;text-align:center}.sh>div{flex:1}.sh b{font-size:22px;display:block}.sh span{color:var(--mute);font-size:12px}
+.dots{display:flex;gap:4px;margin:12px 0 14px}
+.dots i{flex:1;height:16px;border-radius:5px;background:var(--bar);position:relative}
+.dots i.hit{background:var(--ok)}.dots i.close{background:#f59e0b}
+.dots i.miss{background:none;border:2px solid var(--mute)}
+.dots i.cur{background:none;border:2px solid var(--acc)}
+.dots i.over::after{content:"▲";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);font-size:7px;color:var(--mute)}
+.leg{color:var(--mute);font-size:12px}.cw{font-size:13px;margin-top:6px}
+.pt{width:100%;margin-bottom:8px}
 .panel{display:none}.panel.on{display:block}
 </style>
 </head>
 <body>
-<h1>🍊</h1>
+<h1>🍊 Road to 1:45</h1>
 <div class="sub" id="sub"></div>
 
 <div id="plan" class="panel on">
   <div class="stat" id="stat"></div>
+  <div class="score" id="score"></div>
   <div id="list"></div>
 </div>
 
@@ -76,7 +87,7 @@ nav button{flex:1;background:none;border:0;font:inherit;color:var(--mute);paddin
 var KEY="runplan.v2",DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
 LAB=["Run","Club session ⚡","Run","Easy run 🌿","Easy to gym 🏋️","Run","Long run 🏃"],
 DEFAULT=[{"wk": "1", "date": "2026-12-14", "phase": "🌱 Base", "notes": "Fresh legs after your 5k race 🎉 keep it easy", "cut": false, "race": false, "km": [null, 8, null, 5, 3, null, 9]}, {"wk": "2", "date": "2026-12-21", "phase": "🌱 Base", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 5.5, 3, null, 10]}, {"wk": "3", "date": "2026-12-28", "phase": "🌱 Base", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 6, 3, null, 11]}, {"wk": "4 🧸", "date": "2027-01-04", "phase": "🌱 Base", "notes": "🧸 Cutback", "cut": true, "race": false, "km": [null, 8, null, 5, 3, null, 8]}, {"wk": "5", "date": "2027-01-11", "phase": "🌱 Base", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 6.5, 3, null, 12]}, {"wk": "6", "date": "2027-01-18", "phase": "🌱 Base", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 7, 3, null, 13]}, {"wk": "7", "date": "2027-01-25", "phase": "🌱 Base", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 7.5, 3, null, 14]}, {"wk": "8 🧸", "date": "2027-02-01", "phase": "🌱 Base", "notes": "🧸 Cutback", "cut": true, "race": false, "km": [null, 8, null, 6, 3, null, 10]}, {"wk": "9", "date": "2027-02-08", "phase": "🌱 Base", "notes": "👀 Checkpoint: if the long run drags into Tue/Fri, cap it at ~16 km and add a short Sat/Mon run", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 15]}, {"wk": "10", "date": "2027-02-15", "phase": "🌱 Base", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 16]}, {"wk": "11", "date": "2027-02-22", "phase": "🌱 Base", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 17]}, {"wk": "12 🧸", "date": "2027-03-01", "phase": "🌱 Base", "notes": "🧸 Cutback. Swap Tue for a 5k time trial or race if you can ⏱️", "cut": true, "race": false, "km": [null, 8, null, 6.5, 3, null, 12]}, {"wk": "13", "date": "2027-03-08", "phase": "🔥 Half block", "notes": "Start adding HM-pace (4:59/km) to the end of the long run: 2 x 3 km", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 18]}, {"wk": "14", "date": "2027-03-15", "phase": "🔥 Half block", "notes": "", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 19]}, {"wk": "15", "date": "2027-03-22", "phase": "🔥 Half block", "notes": "⛰️ Peak long run", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 20]}, {"wk": "16 🧸", "date": "2027-03-29", "phase": "🔥 Half block", "notes": "🧸 Cutback", "cut": true, "race": false, "km": [null, 8, null, 6.5, 3, null, 14]}, {"wk": "17", "date": "2027-04-05", "phase": "🔥 Half block", "notes": "HM-pace segments building: 2 x 4 km", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 19]}, {"wk": "18", "date": "2027-04-12", "phase": "🔥 Half block", "notes": "⛰️ Peak again. HM-pace: 2 x 5 km or 8 km straight", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 20]}, {"wk": "19", "date": "2027-04-19", "phase": "🔥 Half block", "notes": "Last big one 💪 and your last heavy leg session", "cut": false, "race": false, "km": [null, 8, null, 8, 3, null, 18]}, {"wk": "20", "date": "2027-04-26", "phase": "🔥 Half block", "notes": "Taper time 🍃 light gym only", "cut": false, "race": false, "km": [null, 8, null, 6, 3, null, 14]}, {"wk": "21", "date": "2027-05-03", "phase": "🔥 Half block", "notes": "Taper. Tue 6-8 km depending on the club session. No more gym", "cut": false, "race": false, "km": [null, 7, null, 5, 3, null, 10]}, {"wk": "22 🏁", "date": "2027-05-10", "phase": "🔥 Half block", "notes": "🏁 RACE WEEK 🏁 Fri is a 3 km shakeout, no gym. Go get it!", "cut": false, "race": true, "km": [null, 5, null, 4, 3, null, 21.1]}],
-ST={plan:DEFAULT,prog:{}},openW={},openD=null,MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+ST={plan:DEFAULT,prog:{}},openW={},openD=null,pastOpen=false,MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function toD(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
@@ -99,20 +110,28 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function fm(n){return (Math.round(n*10)/10).toString()}
 function curIdx(td){var P=ST.plan,k=0;for(var i=0;i<P.length;i++)if(P[i].date<=td)k=i;return k}
 function render(){
-  var P=ST.plan,now=new Date(),td=iso(now),ci=curIdx(td),h="",sD=0,sP=0,cd=0,cp=0;
+  var P=ST.plan,now=new Date(),td=iso(now),ci=curIdx(td),h="",sD=0,sP=0,cd=0,cp=0,WK=[],hp="";
   P.forEach(function(w,wi){
-    var p=0,d=0,rest=[],rows="";
+    var p=0,d=0,ex=0,rest=[],rows="";
     w.km.forEach(function(k,i){
       var key=w.date+"|"+i,pr=ST.prog[key];
       if(k==null){rest.push(DN[i]);return}
       p+=k;sP++;var a=k;if(pr){sD++;a=(pr.a===""||pr.a==null)?k:+pr.a;d+=a}
-      var dt=addD(toD(w.date),i),lab=(w.race&&i==6)?"Race day 🏁":LAB[i];
+      var dt=addD(toD(w.date),i);if(iso(dt)<td)ex+=k;var lab=(w.race&&i==6)?"Race day 🏁":LAB[i];
       rows+='<div class="day'+(pr?" done":"")+(iso(dt)==td?" today":"")+'" data-k="'+key+'"><div class="dt"><small>'+DN[i]+'</small><strong>'+dt.getDate()+'</strong></div><div class="mn"><div>'+lab+'</div><div>'+fm(k)+' km'+(pr&&a!=k?' · ran '+fm(a)+' km':'')+'</div></div><button class="chk" data-c="'+key+'">'+(pr?"✓":"")+'</button></div>'+
         '<div class="ed'+(openD==key?" on":"")+'"><input type="number" step="0.1" inputmode="decimal" placeholder="Actual km" value="'+(pr&&pr.a!=null?pr.a:"")+'" data-a="'+key+'"></div>'});
-    if(wi==ci){cd=d;cp=p}
+    WK[wi]={p:p,d:d,e:ex};if(wi==ci){cd=d;cp=p}
     var isOpen=openW[wi]!=null?openW[wi]:wi==ci,md=toD(w.date);
-    h+='<div class="wk'+(w.cut?" cut":"")+(w.race?" race":"")+(wi==ci?" now":"")+(isOpen?" open":"")+'"><div class="wh" data-w="'+wi+'"><div class="wt"><b>Week '+esc(w.wk)+(wi==ci?" · now":"")+'</b><span>'+fm(d)+' / '+fm(p)+' km</span></div><div class="ph">'+esc(w.phase)+' · '+md.getDate()+' '+md.toLocaleString("en-GB",{month:"short"})+'</div><div class="bar"><i style="width:'+Math.min(100,p?d/p*100:0)+'%"></i></div></div><div class="body">'+(w.notes?'<div class="note">'+esc(w.notes)+'</div>':"")+rows+(rest.length?'<div class="rest">Rest: '+rest.join(", ")+' 💤</div>':"")+'</div></div>'});
-  document.getElementById("list").innerHTML=h;
+    var X='<div class="wk'+(w.cut?" cut":"")+(w.race?" race":"")+(wi==ci?" now":"")+(isOpen?" open":"")+'"><div class="wh" data-w="'+wi+'"><div class="wt"><b>Week '+esc(w.wk)+(wi==ci?" · now":"")+'</b><span>'+fm(d)+' / '+fm(p)+' km</span></div><div class="ph">'+esc(w.phase)+' · '+md.getDate()+' '+md.toLocaleString("en-GB",{month:"short"})+'</div><div class="bar"><i style="width:'+Math.min(100,p?d/p*100:0)+'%"></i></div></div><div class="body">'+(w.notes?'<div class="note">'+esc(w.notes)+'</div>':"")+rows+(rest.length?'<div class="rest">Rest: '+rest.join(", ")+' 💤</div>':"")+'</div></div>';if(wi<ci)hp+=X;else h+=X});
+  document.getElementById("list").innerHTML=(ci>0?'<button class="btn alt pt">'+(pastOpen?"Hide past weeks":"Show "+ci+" past week"+(ci>1?"s":""))+'</button>':"")+(pastOpen?hp:"")+h;
+  var fin=0,hit=0,tmp=0,best=0,dots="",cw="";
+  P.forEach(function(w,wi){var q=WK[wi],r=q.p?q.d/q.p:0,st;
+    if(w.date>td)st="fut";
+    else if(iso(addD(toD(w.date),6))>=td){st="cur";
+      cw=r>=0.9?"This week: target hit ✓":(q.d>=0.9*q.e?"This week: on track · "+Math.round(r*100)+"% of target":"This week: behind plan · "+Math.round(r*100)+"% of target")}
+    else{st=r>=0.9?"hit":r>=0.7?"close":"miss";fin++;if(st=="hit"){hit++;tmp++;if(tmp>best)best=tmp}else tmp=0}
+    dots+='<i class="'+st+(r>=1.15&&st!="fut"?" over":"")+'" title="Week '+esc(w.wk)+': '+fm(q.d)+' / '+fm(q.p)+' km"></i>'});
+  document.getElementById("score").innerHTML='<div class="sh"><div><b>'+(fin?hit+"/"+fin:"–")+'</b><span>weeks hit</span></div><div><b>'+(tmp?"🔥 "+tmp:tmp)+'</b><span>streak</span></div><div><b>'+best+'</b><span>best streak</span></div></div><div class="dots">'+dots+'</div><div class="leg">Green 90%+ · amber 70–89% · hollow missed · ▲ 115%+ of plan</div>'+(cw?'<div class="cw">'+cw+'</div>':'<div class="cw">Scoring starts once week 1 is finished</div>');
   var last=P[P.length-1],rd=addD(toD(last.date),6),n=Math.round((rd-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
   document.getElementById("stat").innerHTML='<div><b>'+(n>0?n:n==0?"Today":"Done")+'</b><span>'+(n>0?"days to race":n==0?"race day!":"race complete")+'</span></div><div><b>'+fm(cd)+'/'+fm(cp)+'</b><span>km this week</span></div><div><b>'+(sP?Math.round(sD/sP*100):0)+'%</b><span>sessions done</span></div>';
   document.getElementById("sub").textContent=P[0].date>td?"Plan starts "+toD(P[0].date).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}):"Race: "+rd.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
@@ -120,6 +139,7 @@ var list=document.getElementById("list");
 list.addEventListener("click",function(e){
   var c=e.target.closest("[data-c]");
   if(c){var k=c.dataset.c;if(ST.prog[k])delete ST.prog[k];else ST.prog[k]={a:""};save();render();return}
+  if(e.target.closest(".pt")){pastOpen=!pastOpen;render();return}
   if(e.target.closest(".ed"))return;
   var d=e.target.closest(".day");if(d){openD=openD==d.dataset.k?null:d.dataset.k;render();return}
   var w=e.target.closest(".wh");if(w){var i=+w.dataset.w,cur=openW[i]!=null?openW[i]:i==curIdx(iso(new Date()));openW[i]=!cur;render()}});
@@ -139,7 +159,6 @@ document.getElementById("imp").onclick=function(){
 document.getElementById("exp").onclick=function(){ta.value=JSON.stringify(ST);ta.select();msg.textContent="Copy this text somewhere safe. Paste it back here to restore."};
 document.getElementById("rst").onclick=function(){ST.plan=DEFAULT;save();openW={};render();msg.textContent="Plan reset to the original. Ticks kept."};
 load();render();
-var cw=document.querySelector(".wk.now");if(cw)cw.scrollIntoView();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script>
 </body>
