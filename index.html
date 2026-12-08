@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Road to 1:45</title>
+<title>🍊</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ea580c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -55,12 +55,13 @@ nav button{flex:1;background:none;border:0;font:inherit;color:var(--mute);paddin
 .dots i.cur{background:none;border:2px solid var(--acc)}
 .dots i.over::after{content:"▲";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);font-size:7px;color:var(--mute)}
 .leg{color:var(--mute);font-size:12px}.cw{font-size:13px;margin-top:6px}
+.xr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;margin-top:6px;border-top:1px solid var(--line);font-size:14px}.xr input{width:90px;text-align:right}
 .pt{width:100%;margin-bottom:8px}
 .panel{display:none}.panel.on{display:block}
 </style>
 </head>
 <body>
-<h1>🍊 Road to 1:45</h1>
+<h1>🍊</h1>
 <div class="sub" id="sub"></div>
 
 <div id="plan" class="panel on">
@@ -120,9 +121,9 @@ function render(){
       var dt=addD(toD(w.date),i);if(iso(dt)<td)ex+=k;var lab=(w.race&&i==6)?"Race day 🏁":LAB[i];
       rows+='<div class="day'+(pr?" done":"")+(iso(dt)==td?" today":"")+'" data-k="'+key+'"><div class="dt"><small>'+DN[i]+'</small><strong>'+dt.getDate()+'</strong></div><div class="mn"><div>'+lab+'</div><div>'+fm(k)+' km'+(pr&&a!=k?' · ran '+fm(a)+' km':'')+'</div></div><button class="chk" data-c="'+key+'">'+(pr?"✓":"")+'</button></div>'+
         '<div class="ed'+(openD==key?" on":"")+'"><input type="number" step="0.1" inputmode="decimal" placeholder="Actual km" value="'+(pr&&pr.a!=null?pr.a:"")+'" data-a="'+key+'"></div>'});
-    WK[wi]={p:p,d:d,e:ex};if(wi==ci){cd=d;cp=p}
+    var xk=+(ST.extra&&ST.extra[w.date])||0;d+=xk;WK[wi]={p:p,d:d,e:ex};if(wi==ci){cd=d;cp=p}
     var isOpen=openW[wi]!=null?openW[wi]:wi==ci,md=toD(w.date);
-    var X='<div class="wk'+(w.cut?" cut":"")+(w.race?" race":"")+(wi==ci?" now":"")+(isOpen?" open":"")+'"><div class="wh" data-w="'+wi+'"><div class="wt"><b>Week '+esc(w.wk)+(wi==ci?" · now":"")+'</b><span>'+fm(d)+' / '+fm(p)+' km</span></div><div class="ph">'+esc(w.phase)+' · '+md.getDate()+' '+md.toLocaleString("en-GB",{month:"short"})+'</div><div class="bar"><i style="width:'+Math.min(100,p?d/p*100:0)+'%"></i></div></div><div class="body">'+(w.notes?'<div class="note">'+esc(w.notes)+'</div>':"")+rows+(rest.length?'<div class="rest">Rest: '+rest.join(", ")+' 💤</div>':"")+'</div></div>';if(wi<ci)hp+=X;else h+=X});
+    var X='<div class="wk'+(w.cut?" cut":"")+(w.race?" race":"")+(wi==ci?" now":"")+(isOpen?" open":"")+'"><div class="wh" data-w="'+wi+'"><div class="wt"><b>Week '+esc(w.wk)+(wi==ci?" · now":"")+'</b><span>'+fm(d)+' / '+fm(p)+' km</span></div><div class="ph">'+esc(w.phase)+' · '+md.getDate()+' '+md.toLocaleString("en-GB",{month:"short"})+'</div><div class="bar"><i style="width:'+Math.min(100,p?d/p*100:0)+'%"></i></div></div><div class="body">'+(w.notes?'<div class="note">'+esc(w.notes)+'</div>':"")+rows+(rest.length?'<div class="rest">Rest: '+rest.join(", ")+' 💤</div>':"")+'<div class="xr"><span>Extra km (unplanned)</span><input type="number" step="0.1" inputmode="decimal" placeholder="0" value="'+(xk||"")+'" data-x="'+w.date+'"></div></div></div>';if(wi<ci)hp+=X;else h+=X});
   document.getElementById("list").innerHTML=(ci>0?'<button class="btn alt pt">'+(pastOpen?"Hide past weeks":"Show "+ci+" past week"+(ci>1?"s":""))+'</button>':"")+(pastOpen?hp:"")+h;
   var fin=0,hit=0,tmp=0,best=0,dots="",cw="";
   P.forEach(function(w,wi){var q=WK[wi],r=q.p?q.d/q.p:0,st;
@@ -143,7 +144,9 @@ list.addEventListener("click",function(e){
   if(e.target.closest(".ed"))return;
   var d=e.target.closest(".day");if(d){openD=openD==d.dataset.k?null:d.dataset.k;render();return}
   var w=e.target.closest(".wh");if(w){var i=+w.dataset.w,cur=openW[i]!=null?openW[i]:i==curIdx(iso(new Date()));openW[i]=!cur;render()}});
-list.addEventListener("change",function(e){var k=e.target.dataset.a;if(!k)return;
+list.addEventListener("change",function(e){var x=e.target.dataset.x;
+  if(x){ST.extra=ST.extra||{};var v=parseFloat(e.target.value);if(v>0)ST.extra[x]=v;else delete ST.extra[x];save();render();return}
+  var k=e.target.dataset.a;if(!k)return;
   ST.prog[k]={a:e.target.value};save();render()});
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
   document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x==b)});
